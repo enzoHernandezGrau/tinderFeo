@@ -23,6 +23,7 @@ import es.enzo.tinderfeo.R
 
 import es.enzo.tinderfeo.domain.model.Quote
 import es.enzo.tinderfeo.presentation.preview.QuoteParameterProvider
+import es.enzo.tinderfeo.presentation.utils.avatarColor
 import es.enzo.tinderfeo.presentation.utils.avatarInitials
 import es.enzo.tinderfeo.ui.theme.TinderFeoTheme
 
@@ -67,6 +68,9 @@ private fun QuoteAvatarPreview(
     ) quote: Quote
 ) {
     TinderFeoTheme(darkTheme = true) {
-        QuoteAvatar(quote = quote)
+        QuoteAvatar(
+            quote = quote,
+            color = quote.author.avatarColor()
+        )
     }
 }
