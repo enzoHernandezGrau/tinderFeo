@@ -22,8 +22,10 @@ import es.enzo.tinderfeo.ui.theme.TinderFeoTheme
 @Composable
 fun QuoteDetails(
     modifier: Modifier = Modifier,
-    quote: Quote
-    ) {
+    quote: Quote,
+    onFavouriteClick: (Quote) -> Unit = {},
+    onShareClick: (Quote) -> Unit = {}
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -36,15 +38,25 @@ fun QuoteDetails(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-            )
-        QuoteText(quoteText = quote.text,
+        )
+        QuoteText(
+            quoteText = quote.text,
             modifier = Modifier.height(150.dp)
-            )
+        )
+        AuthorText(
+            text = quote.author,
+            modifier = Modifier.align(Alignment.End)
+        )
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            FavouriteChip(isFavorite = quote.isFavourite)
-            ShareChip()
+            FavouriteChip(
+                isFavorite = quote.isFavourite,
+                onClick = { onFavouriteClick(quote) }
+            )
+            ShareChip(
+                onClick = {onShareClick(quote)}
+            )
         }
     }
 }
@@ -56,7 +68,7 @@ private fun QuoteDetailsPreview(
     quote: Quote
 ) {
     TinderFeoTheme(darkTheme = true) {
-        Surface{
+        Surface {
             QuoteDetails(quote = quote)
         }
     }
