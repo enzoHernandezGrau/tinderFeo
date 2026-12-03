@@ -3,8 +3,10 @@ package es.enzo.tinderfeo.presentation.screen.quote_list.components
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,8 +38,9 @@ fun QuoteListItem(
 ) {
     Row(
         modifier = modifier
+            .height(IntrinsicSize.Max)
             .clip(MaterialTheme.shapes.medium)
-            .clickable{onQuoteClick(quote)}
+            .clickable { onQuoteClick(quote) }
             .padding(vertical = 8.dp, horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement
@@ -67,7 +70,7 @@ fun QuoteListItem(
                 Icon(
                     painter = painterResource(R.drawable.baseline_star_border_24),
                     contentDescription = "Favourite",
-                    modifier = Modifier.clickable{
+                    modifier = Modifier.clickable {
                         onFavouriteClick(quote)
                     }
                 )

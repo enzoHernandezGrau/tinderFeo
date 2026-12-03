@@ -39,7 +39,7 @@ fun QuoteAvatar(
     modifier: Modifier = Modifier,
     quote: Quote,
     size: Dp = 52.dp,
-    color: Color = Color.Cyan
+    color: Color = quote.author.avatarColor()
 ) {
     Box(
         modifier = modifier
