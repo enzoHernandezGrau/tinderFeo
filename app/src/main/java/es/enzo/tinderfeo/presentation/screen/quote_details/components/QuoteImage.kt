@@ -1,0 +1,113 @@
+package es.enzo.tinderfeo.presentation.screen.quote_details.components
+
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.compose.AsyncImagePainter
+import coil3.compose.rememberAsyncImagePainter
+import coil3.request.ImageRequest
+import coil3.request.crossfade
+import es.enzo.tinderfeo.domain.model.Quote
+import es.enzo.tinderfeo.presentation.preview.QuoteParameterProvider
+import es.enzo.tinderfeo.ui.theme.TinderFeoTheme
+
+@Composable
+fun QuoteImage(
+    modifier: Modifier = Modifier,
+    quote: Quote
+) {
+
+    val shape = MaterialTheme.shapes.extraLarge
+    BoxWithConstraints(
+        modifier = modifier.border(
+            1.dp,
+            color = MaterialTheme.colorScheme.primary,
+            shape = shape
+        ),
+        contentAlignment = Alignment.Center
+    ) {
+
+        val density = LocalDensity.current
+        val widthPx = with(density) { maxWidth.roundToPx() }
+
+        val painter = rememberAsyncImagePainter(
+            model = ImageRequest
+                .Builder(LocalContext.current)
+                .data("https://picsum.photos/id/${quote.id+400}/${widthPx}")
+                .crossfade(true)
+                .build()
+        )
+
+
+        val state by
+        painter.state.collectAsStateWithLifecycle()
+        when (state) {
+            AsyncImagePainter.State.Empty -> Unit
+            is AsyncImagePainter.State.Error -> Unit
+            is AsyncImagePainter.State.Loading -> {
+                Box() {
+                    CircularProgressIndicator(
+                        modifier = Modifier.aspectRatio(1f),
+                        strokeWidth = 12.dp
+                    )
+                }
+            }
+
+            is AsyncImagePainter.State.Success -> {
+                Image(
+                    painter = painter,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .clip(MaterialTheme.shapes.extraLarge)
+                )
+            }
+        }
+    }
+
+
+}
+
+@Preview
+@Composable
+private fun QuoteImagePreview(
+    @PreviewParameter(QuoteParameterProvider::class)
+    quote: Quote
+) {
+    TinderFeoTheme(
+        dynamicColor = false,
+        darkTheme = true
+    ){
+        Surface(
+            modifier = Modifier.fillMaxSize()
+        ) {
+            QuoteImage(
+                quote = quote,
+                modifier = Modifier
+                    .padding(32.dp)
+                    .aspectRatio(1f)
+            )
+        }
+    }
+}
