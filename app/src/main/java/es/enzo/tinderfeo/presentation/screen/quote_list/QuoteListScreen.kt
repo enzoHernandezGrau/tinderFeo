@@ -10,7 +10,7 @@ import es.enzo.tinderfeo.ui.theme.TinderFeoTheme
 @Composable
 fun QuoteListScreen(modifier: Modifier = Modifier) {
     Scaffold(
-        topBar = { QuotesTopAppBar() }
+        topBar = { QuotesTopAppBar(isFavouriteOn = false) }
     ) { }
 }
 
