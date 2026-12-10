@@ -1,6 +1,8 @@
 package es.enzo.tinderfeo.presentation.screen.quote_list.components
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -10,19 +12,23 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
 import es.enzo.tinderfeo.domain.model.Quote
 import es.enzo.tinderfeo.presentation.components.SearchBar
+import es.enzo.tinderfeo.presentation.preview.QuoteListParameterProvider
 import es.enzo.tinderfeo.ui.theme.TinderFeoTheme
 
 @Composable
 fun FilteredQuoteList(
+    isSearchBarVisible: Boolean,
     quotes: List<Quote>,
     modifier: Modifier = Modifier
 ) {
     val filteredQuotes = quotes
     var query by rememberSaveable { mutableStateOf("") }
     LazyColumn(modifier = modifier) {
-        item {
+        if (isSearchBarVisible) item {
             SearchBar(
                 query = query,
                 hint = "Buscar cita por autor",
@@ -30,15 +36,26 @@ fun FilteredQuoteList(
             )
         }
 
+        items(filteredQuotes){quote ->
+            QuoteListItem(quote = quote,
+                modifier = Modifier
+                    .padding(horizontal = 6.dp, vertical = 2.dp))
+
+        }
+
     }
 }
 
 @Preview
 @Composable
-private fun FilteredQuoteListPreview() {
+private fun FilteredQuoteListPreview(
+    @PreviewParameter(
+        QuoteListParameterProvider::class
+    ) quotes: List<Quote>
+) {
     TinderFeoTheme(darkTheme = true) {
         Surface {
-            FilteredQuoteList()
+            FilteredQuoteList(quotes = quotes, isSearchBarVisible = true)
         }
     }
 }

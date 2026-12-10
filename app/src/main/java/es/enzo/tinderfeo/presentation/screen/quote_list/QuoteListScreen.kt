@@ -5,7 +5,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import es.enzo.tinderfeo.domain.model.Quote
+import es.enzo.tinderfeo.presentation.preview.QuoteListParameterProvider
 import es.enzo.tinderfeo.presentation.screen.quote_list.components.FilteredQuoteList
 import es.enzo.tinderfeo.presentation.screen.quote_list.components.QuotesTopAppBar
 import es.enzo.tinderfeo.ui.theme.TinderFeoTheme
@@ -19,6 +21,7 @@ fun QuoteListScreen(
         topBar = { QuotesTopAppBar(isFavouriteOn = false) }
     ) { innerPadding ->
         FilteredQuoteList(
+            isSearchBarVisible = true,
             quotes = quotes,
             modifier = modifier
                 .padding(innerPadding)
@@ -28,8 +31,13 @@ fun QuoteListScreen(
 
 @Preview
 @Composable
-private fun QuoteListScreenPreview() {
+private fun QuoteListScreenPreview(
+    @PreviewParameter(
+        QuoteListParameterProvider::class
+    ) quotes: List<Quote>
+) {
+
     TinderFeoTheme(darkTheme = true) {
-        QuoteListScreen()
+        QuoteListScreen(quotes = quotes)
     }
 }
