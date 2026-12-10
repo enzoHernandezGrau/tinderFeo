@@ -1,6 +1,9 @@
 package es.enzo.tinderfeo.presentation.components
 
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -8,7 +11,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import es.enzo.tinderfeo.R
 import es.enzo.tinderfeo.ui.theme.TinderFeoTheme
 
 @Composable
@@ -20,7 +25,26 @@ fun SearchBar(
 ) {
     TextField(
         value = query,
-        onValueChange = onQueryCharge
+        onValueChange = onQueryCharge,
+        placeholder = { Text(hint) },
+        leadingIcon = {
+            Icon(
+                contentDescription = null,
+                painter = painterResource(R.drawable.baseline_search_24),
+            )
+        },
+        trailingIcon = {
+            if (query.isNotEmpty()) {
+                IconButton(
+                    onClick = { onQueryCharge("") }
+                ) {
+                    Icon(
+                        contentDescription = null,
+                        painter = painterResource(R.drawable.baseline_clear_24)
+                    )
+                }
+            }
+        }
     )
 }
 
@@ -34,8 +58,8 @@ private fun SearchBarPreview() {
         Surface {
             SearchBar(
                 query = query,
-                hint = "lol",
-                onQueryCharge = {query = it}
+                hint = "Search...",
+                onQueryCharge = { query = it }
             )
         }
     }

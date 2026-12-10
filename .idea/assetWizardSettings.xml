@@ -18,7 +18,7 @@
                                 <PersistentState>
                                   <option name="values">
                                     <map>
-                                      <entry key="url" value="file:$PROJECT_DIR$/../../../../../Android/sdk/icons/material/materialicons/star/baseline_star_24.xml" />
+                                      <entry key="url" value="file:$PROJECT_DIR$/../../../../../Android/sdk/icons/material/materialicons/clear/baseline_clear_24.xml" />
                                     </map>
                                   </option>
                                 </PersistentState>
@@ -28,7 +28,7 @@
                         </option>
                         <option name="values">
                           <map>
-                            <entry key="outputName" value="baseline_star_24" />
+                            <entry key="outputName" value="baseline_clear_24" />
                           </map>
                         </option>
                       </PersistentState>
