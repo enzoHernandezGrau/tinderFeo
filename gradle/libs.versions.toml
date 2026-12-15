@@ -9,6 +9,7 @@ activityCompose = "1.13.0"
 kotlin = "2.5.0"
 composeBom = "2026.12.00"
 coil = "3.7.0"
+navigation3 = "1.2.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -29,6 +30,10 @@ androidx-compose-material3 = { group = "androidx.compose.material3", name = "mat
 coil-bom = { module = "io.coil-kt.coil3:coil-bom", version.ref = "coil" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose" }
 coil-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp" }
+
+#Navigation3 Dependencies
+androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "navigation3" }
+androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "navigation3" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
