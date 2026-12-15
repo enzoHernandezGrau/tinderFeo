@@ -40,6 +40,7 @@ android {
 dependencies {
     implementation(platform(libs.coil.bom))
     implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
     implementation(libs.coil.compose)
     implementation(libs.coil.okhttp)
     implementation(platform(libs.androidx.compose.bom))
