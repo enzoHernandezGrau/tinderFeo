@@ -18,10 +18,7 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
 
     val backStack =
         rememberNavBackStack(
-            QuoteDetailsScreenKey(10),
-            QuoteDetailsScreenKey(11),
-            AboutScreenKey,
-            QuoteDetailsScreenKey(12),
+            QuoteListScreenKey
         )
 
     NavDisplay(
@@ -37,7 +34,9 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
 
             entry<QuoteListScreenKey> {
                 QuoteListScreen(
-                    quotes = QuoteManager.quotes
+                    quotes = QuoteManager.quotes,
+                    onAbout = { backStack += AboutScreenKey },
+                    onQuoteSelection = {backStack+= QuoteDetailsScreenKey(it.id)}
                 )
             }
 

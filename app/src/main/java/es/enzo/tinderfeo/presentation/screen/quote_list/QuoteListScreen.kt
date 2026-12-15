@@ -22,6 +22,8 @@ import es.enzo.tinderfeo.ui.theme.TinderFeoTheme
 fun QuoteListScreen(
     quotes: List<Quote>,
     modifier: Modifier = Modifier,
+    onQuoteSelection: (Quote) -> Unit = {},
+    onQUoteRandom: () -> Unit = {},
     onAbout: () -> Unit = {}
 ) {
     val scrollBehaviour = TopAppBarDefaults.enterAlwaysScrollBehavior()
@@ -36,16 +38,18 @@ fun QuoteListScreen(
             QuotesTopAppBar(
                 scrollBehavior = scrollBehaviour,
                 onSearch = { toggleSearchBar = !toggleSearchBar },
-                isFavouriteOn = toggleSearchBar,
+                isFavouriteOn = toggleFilterFavourites,
                 onFavourite = { toggleFilterFavourites = !toggleFilterFavourites },
+                onAbout = onAbout
             )
         }
     ) { innerPadding ->
         FilteredQuoteList(
-            isSearchBarVisible = true,
+            isSearchBarVisible = toggleSearchBar,
             quotes = quotes,
             modifier = modifier
-                .padding(innerPadding)
+                .padding(innerPadding),
+            onQuoteSelected = onQuoteSelection
         )
     }
 }

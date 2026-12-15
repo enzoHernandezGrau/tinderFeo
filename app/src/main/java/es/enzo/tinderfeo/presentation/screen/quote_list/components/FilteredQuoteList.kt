@@ -23,7 +23,8 @@ import es.enzo.tinderfeo.ui.theme.TinderFeoTheme
 fun FilteredQuoteList(
     isSearchBarVisible: Boolean,
     quotes: List<Quote>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onQuoteSelected: (Quote) -> Unit = {}
 ) {
     val filteredQuotes = quotes
     var query by rememberSaveable { mutableStateOf("") }
@@ -36,10 +37,13 @@ fun FilteredQuoteList(
             )
         }
 
-        items(filteredQuotes){quote ->
-            QuoteListItem(quote = quote,
+        items(filteredQuotes) { quote ->
+            QuoteListItem(
+                quote = quote,
                 modifier = Modifier
-                    .padding(horizontal = 6.dp, vertical = 2.dp))
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                onQuoteClick = onQuoteSelected
+            )
 
         }
 
