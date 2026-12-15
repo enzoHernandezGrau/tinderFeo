@@ -33,5 +33,5 @@ coil-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp" }
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-kotlin-serialization ={id="org.jetbrains.kotlin.plugin.serializable",version.ref="kotlin"}
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 
