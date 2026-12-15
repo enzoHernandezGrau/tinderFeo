@@ -9,15 +9,14 @@ object QuoteManager {
         *QuoteProvider.programmingQuotes.toTypedArray()
     )
 
-    fun toggleFavourite(id: Int) {
-        val index = quotes.indexOfFirst { it.id == id }
-
-        if (index != -1) {
-            quotes[index].let {
-                quotes[index] = it.copy(isFavourite = !it.isFavourite)
+    fun toggleFavourite(id: Int) =
+        quotes.indexOfFirst { it.id == id }.also {index ->
+            if (index != -1) {
+                quotes[index].let {
+                    quotes[index] = it.copy(isFavourite = !it.isFavourite)
+                }
             }
         }
-    }
 
     fun filteredQuote(query: String): List<Quote> =
         if (query.isNotBlank()) {
