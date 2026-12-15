@@ -24,6 +24,7 @@ fun QuoteListScreen(
     modifier: Modifier = Modifier,
     onQuoteSelection: (Quote) -> Unit = {},
     onQUoteRandom: () -> Unit = {},
+    onFavourite: (Quote) -> Unit = {},
     onAbout: () -> Unit = {}
 ) {
     val scrollBehaviour = TopAppBarDefaults.enterAlwaysScrollBehavior()
@@ -49,7 +50,8 @@ fun QuoteListScreen(
             quotes = quotes,
             modifier = modifier
                 .padding(innerPadding),
-            onQuoteSelected = onQuoteSelection
+            onQuoteSelected = onQuoteSelection,
+            onFavourite = onFavourite
         )
     }
 }
