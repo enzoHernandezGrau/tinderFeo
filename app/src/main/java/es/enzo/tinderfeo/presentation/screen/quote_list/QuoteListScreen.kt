@@ -21,12 +21,13 @@ import es.enzo.tinderfeo.ui.theme.TinderFeoTheme
 @Composable
 fun QuoteListScreen(
     quotes: List<Quote>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onAbout: () -> Unit = {}
 ) {
     val scrollBehaviour = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
     var toggleSearchBar by rememberSaveable { mutableStateOf(false) }
-    var toggleFilterFavourites by rememberSaveable {mutableStateOf(false) }
+    var toggleFilterFavourites by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         modifier = modifier
@@ -36,7 +37,7 @@ fun QuoteListScreen(
                 scrollBehavior = scrollBehaviour,
                 onSearch = { toggleSearchBar = !toggleSearchBar },
                 isFavouriteOn = toggleSearchBar,
-                onFavourite = {toggleFilterFavourites = !toggleFilterFavourites},
+                onFavourite = { toggleFilterFavourites = !toggleFilterFavourites },
             )
         }
     ) { innerPadding ->

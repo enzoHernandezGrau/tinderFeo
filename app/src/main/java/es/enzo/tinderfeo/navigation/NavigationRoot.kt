@@ -7,14 +7,22 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import es.enzo.tinderfeo.data.QuoteManager
 import es.enzo.tinderfeo.ui.theme.TinderFeoTheme
 import es.enzo.tinderfeo.presentation.screen.AboutScreen
+import es.enzo.tinderfeo.presentation.screen.QuoteDetailsScreen
+import es.enzo.tinderfeo.presentation.screen.quote_list.QuoteListScreen
 
 @Composable
 fun NavigationRoot(modifier: Modifier = Modifier) {
 
     val backStack =
-        rememberNavBackStack(AboutScreenKey, QuoteListScreenKey, QuoteDetailsScreenKey(1))
+        rememberNavBackStack(
+            QuoteDetailsScreenKey(10),
+            QuoteDetailsScreenKey(11),
+            AboutScreenKey,
+            QuoteDetailsScreenKey(12),
+        )
 
     NavDisplay(
         backStack = backStack,
@@ -27,6 +35,17 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
                 )
             }
 
+            entry<QuoteListScreenKey> {
+                QuoteListScreen(
+                    quotes = QuoteManager.quotes
+                )
+            }
+
+            entry<QuoteDetailsScreenKey> {
+                QuoteDetailsScreen(
+                    quote = QuoteManager.getQuoteById(it.QuoteId)
+                )
+            }
         }
     )
 }
